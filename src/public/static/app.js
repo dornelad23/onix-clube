@@ -60,7 +60,7 @@ function admin(){return S && S.user.role === 'admin';}
 function activeUnits(){return S.units.filter(u => u.active);}
 function unitName(id){return S.units.find(u => u.id === Number(id))?.name || 'Unidade';}
 function membersOf(id){return S.members.filter(m => m.unit_id === Number(id) && m.active);}
-function roleLabel(role){return {admin:'Administrador',homem_ponto:'Homem ponto',conselheiro:'Conselheiro da unidade',secretario:'Secretário da unidade'}[role];}
+function roleLabel(role){return ({admin:'Administrador',homem_ponto:'Homem de Ponto',secretario:'Secretário da unidade',conselheiro:'Conselheiro da unidade',desbravador:'Desbravador'})[role] || 'Usuário';}
 function termLabel(term){return `${term.slice(-1)}º trimestre · ${term.slice(0,4)}`;}
 function shortName(name){return name.split(' ')[0];}
 function initials(name){return name.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join('').toUpperCase();}
