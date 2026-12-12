@@ -37,4 +37,4 @@ dialog{padding:0;border:0;border-radius:16px;width:min(680px,calc(100% - 32px));
 @media(max-width:760px){.specialty-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.specialty-item{min-height:270px;padding:13px 9px}.specialty-emblem{width:74px;height:74px;flex-basis:74px}}
 
 /* Mestrados: emblemas ovais recortados diretamente do Manual DSA 2025 */
-.specialty-emblem-master{width:82px;height:82px;flex:0 0 82px;background-image:url('/static/specialty-me.svg');background-repeat:no-repeat;background-size:820px 164px;background-color:transparent;border-radius:0;overflow:visible}
+.specialty-emblem-master{width:82px;height:82px;flex:0 0 82px;background-image:url('/static/specialty-me.svg?v=2');background-repeat:no-repeat;background-size:820px 164px;background-color:transparent;border-radius:0;overflow:visible}
