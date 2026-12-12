@@ -184,8 +184,15 @@ function notificationsPage(){return head('Notificações','Novos envios, avalia�
 
 function unitsPage(){const tab=secretary()?'members':V.unitsTab;let content='';if(tab==='units')content=S.units.length?table(['Unidade','Integrantes ativos','Situação',''],S.units.map(u=>`<tr><td class="row-name">${esc(u.name)}</td><td>${membersOf(u.id).length}</td><td><span class="pill ${u.active?'green':'gray'}">${u.active?'Ativa':'Inativa'}</span></td><td class="numeric">${button('Editar','unit-edit',{kind:'secondary',small:true,id:u.id})}</td></tr>`).join('')):empty('Cadastre as unidades reais','O sistema começa sem unidades fictícias. Adicione os nomes do seu clube.','unit-new','Cadastrar unidade','users');if(tab==='members'){const list=S.members.filter(m=>secretary()?Number(m.unit_id)===Number(S.user.unit_id):(!V.unitFilter||m.unit_id===Number(V.unitFilter)));content=`${secretary()?'<p class="muted">Gerencie somente os integrantes da sua unidade.</p>':`<div class="toolbar">${field('Filtrar unidade','unit_filter',V.unitFilter,'select',{options:unitOptions(V.unitFilter,true)})}</div>`}${list.length?table(['Integrante','Unidade','Situação',''],list.map(m=>`<tr><td class="row-name">${esc(m.name)}</td><td>${esc(unitName(m.unit_id))}</td><td><span class="pill ${m.active?'green':'gray'}">${m.active?'Ativo':'Inativo'}</span></td><td class="numeric">${button('Editar','member-edit',{kind:'secondary',small:true,id:m.id})}</td></tr>`).join('')):empty('Nenhum integrante cadastrado','Cadastre os integrantes para que os nomes apareçam automaticamente no diário.',activeUnits().length?'member-new':'unit-new',activeUnits().length?'Cadastrar integrante':'Cadastrar unidade','users')}`;}return head(secretary()?'Integrantes da minha unidade':'Unidades e integrantes',secretary()?'Cadastre e mantenha somente os desbravadores da sua unidade.':'Mantenha os cadastros do clube.',button(tab==='units'?'Nova unidade':'Novo integrante',tab==='units'?'unit-new':'member-new',{icon:'plus'}))+(secretary()?'':`<div class="tabs"><button type="button" class="${tab==='units'?'active':''}" data-action="units-tab" data-id="units">Unidades</button><button type="button" class="${tab==='members'?'active':''}" data-action="units-tab" data-id="members">Integrantes</button></div>`)+`<section class="card">${content}</section>`;}
 function specialtyEmblem(item){
+ const code=String(item.code||'');
+ const master=code.match(/^ME-(\\d{3})$/);
+ if(master){
+  const index=Number(master[1])-1,x=index%10,y=Math.floor(index/10);
+  return '<div class="specialty-emblem specialty-emblem-master" role="img" aria-label="'+esc(item.name)+'" style="background-position:-'+(x*82)+'px -'+(y*82)+'px"></div>';
+ }
  const fallback='<span class="specialty-emblem-fallback" aria-hidden="true">◇</span>';
- const image=item.emblem_url?'<img src="'+esc(item.emblem_url)+'" alt="" loading="lazy" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">':'';
+ const url=item.emblem_url||('https://app.desbravai.com.br/api/community/specialty-logo/'+encodeURIComponent(code)+'.png');
+ const image='<img src="'+esc(url)+'" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">';
  return '<div class="specialty-emblem">'+fallback+image+'</div>';
 }
 function specialtyCard(item,action){
